@@ -98,10 +98,11 @@ def uses_only(word, letters):
 #print("e" in "eucalyptus")
 #print("e" not in "eucalyptus")
 
-print(uses_only("ice","eci"))
-print(uses_only("icevice","eci"))
-print(uses_only("everest","eci"))
-print(uses_only("fractal","eci"))
+
+#print(uses_only("ice","eci"))
+#print(uses_only("icevice","eci"))
+#print(uses_only("everest","eci"))
+#print(uses_only("fractal","eci"))
 
 
 def uses_all(word, letters):
@@ -121,6 +122,9 @@ def uses_all(word, letters):
 #print(uses_only("fractal","eci"))
 
 
+"""
+Oh, I could've just used indices. Whoops.
+"""
 def is_abecedarian(word):
     alphabetical_tracker = ord("a")
 
@@ -151,3 +155,57 @@ def check_alphabetical():
     return count
 
 #print(check_alphabetical())
+
+
+"""
+Second half of exercises
+"""
+
+"""
+for line in fin:
+        line = fin.readline()
+        word = "".join(line.split())
+"""
+word_list = []
+for line in fin:
+        line = fin.readline()
+        word = "".join(line.split())
+        word_list.append(word)
+
+
+#print(word_list[0])
+
+#Check if word has 3 consectutive letters
+#Check if letter has 3 consecutive repeats + Check if this happens 3 times
+
+
+def count_three_repeat(word):
+    count = 0
+    for i in range(len(word)):
+        if i - 2 >= 0:
+            if word[i] == word[i-1] == word[i-2]:
+                count += 1
+    return count
+
+#print(count_three_repeat("Butt"))
+#print(count_three_repeat("Buttt"))
+#print(count_three_repeat("Buuuttt"))
+#print(count_three_repeat("Bbbuuuttt"))
+
+def find_car_solution(word_list):
+    solution_words = []
+
+    for i in range(len(word_list)):
+        #print(word_list[i])
+        if count_three_repeat(word_list[i]) >= 3:
+            solution_words.append(word_list[i])
+
+    return solution_words
+
+
+#print(find_car_solution(["But", "Buttt", "Buuuttt", "bbbuuuttt", "bbbuuttt"]))
+#print(find_car_solution(word_list)) #Nothing lol
+
+
+
+
