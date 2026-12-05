@@ -95,14 +95,15 @@ def uses_only(word, letters):
 
     return uses_only
 
-#print("e" in "eucalyptus")
-#print("e" not in "eucalyptus")
+#print("e" in "eucalyptus") #True
+#print("e" not in "eucalyptus") #False
 
 
-#print(uses_only("ice","eci"))
-#print(uses_only("icevice","eci"))
-#print(uses_only("everest","eci"))
-#print(uses_only("fractal","eci"))
+#print(uses_only("ice","eci")) #True
+#print(uses_only("iceice","eci")) #True
+#print(uses_only("icevice","eci")) #False
+#print(uses_only("everest","eci")) #False
+#print(uses_only("fractal","eci")) #False
 
 
 def uses_all(word, letters):
@@ -116,10 +117,10 @@ def uses_all(word, letters):
     return uses_all
 
 
-#print(uses_only("ice","eci"))
-#print(uses_only("icevice","eci"))
-#print(uses_only("everest","eci"))
-#print(uses_only("fractal","eci"))
+#print(uses_all("ice","eci"))
+#print(uses_all("icevice","eci"))
+#print(uses_all("everest","eci"))
+#print(uses_all("fractal","eci"))
 
 
 """
@@ -137,8 +138,39 @@ def is_abecedarian(word):
 
     return True
 
+
 #print(is_abecedarian("army"))
 #print(is_abecedarian("aabc"))
+
+def is_abecedarian_alt(word):
+    alphabetical_tracker = word[0] #Previous letter
+
+    for letter in word:
+        if letter < alphabetical_tracker: #if curr_letter >= prev_letter : prev_letter = curr_letter
+            return False
+        else:
+            alphabetical_tracker = letter
+
+    return True
+
+#print(is_abecedarian_alt("army"))
+#print(is_abecedarian_alt("aabc"))
+
+
+def is_abecedarian_alt_2(word):
+    alphabetical_tracker = word[0] #Previous letter
+
+    for letter in word:
+        if letter >= alphabetical_tracker: #if curr_letter >= prev_letter : prev_letter = curr_letter
+            alphabetical_tracker = letter
+        else:
+            return False
+
+    return True
+
+#print(is_abecedarian_alt_2("army"))
+#print(is_abecedarian_alt_2("aabc"))
+#print(is_abecedarian_alt_2("ice"))
 
 
 def check_alphabetical():
@@ -192,7 +224,7 @@ def count_three_repeat(word):
 #print(count_three_repeat("Buuuttt"))
 #print(count_three_repeat("Bbbuuuttt"))
 
-def find_car_solution(word_list):
+def find_three_solution(word_list):
     solution_words = []
 
     for i in range(len(word_list)):
@@ -203,9 +235,101 @@ def find_car_solution(word_list):
     return solution_words
 
 
-#print(find_car_solution(["But", "Buttt", "Buuuttt", "bbbuuuttt", "bbbuuttt"]))
-#print(find_car_solution(word_list)) #Nothing lol
+#print(find_three_solution(["But", "Buttt", "Buuuttt", "bbbuuuttt", "bbbuuttt"]))
+#print(find_three_solution(word_list)) #Nothing lol
+
+#Six digit mathematically or string wise? You can use z-fill for the latter.
+def check_six(six_digit_number):
+    four_digit = str(six_digit_number)[2:]
+    five_digit = str(six_digit_number + 1)[1:]
+
+    if six_digit_number >= 100000:
+        if four_digit == four_digit[::-1] and five_digit == five_digit[::-1] and str(six_digit_number) == str(six_digit_number)[::-1]: print(f"Solution: {six_digit_number}")
+
+
+def text_all_six():
+    count = 000000
+
+    for i in range(1000000):
+        check_six(count)
+        count += 1
+
+#text_all_six()
+
+
+#Let's check if reverse age. Also, let's check if an age is reversible 8 times.
+def is_reverse_age(first_age, second_age):
+    if first_age.zfill(2)[::-1] == second_age:
+        return True
+    else:
+        return False
 
 
 
+def reverse_age(age):
+    return age.zfill(2)[::-1]
+
+
+#print(reverse_age("30"))
+
+
+#print(is_reverse_age("1", "10"))
+#print(is_reverse_age("69", "96"))
+#print(is_reverse_age("37", "72"))
+
+#From each age 1->100, check if age can be reversed 8 times
+"""
+First age should not be greater than second.
+They should have the same age differnce eight times.
+
+It might be easier to have every age instance and check as time goes on. Count for 8.
+
+E.g.
+1-99
+02 20
+03 21 nah
+11 29 nah
+12 30 nah etc.
+
+"""
+
+"""
+def solve_reverse_eight():
+    for i in range(1,99):
+        first_age = str(i)
+        for j in range(1,99):
+            second_age = str(j)
+            if is_reverse_age(first_age, second_age):
+                print(first_age, second_age)
+
+
+solve_reverse_eight()
+"""
+
+def solve_reverse_eight():
+    for i in range(1,99):
+        first_age = str(i)
+        second_age = reverse_age(first_age)
+
+        print(f"First age: {int(first_age)}, Second age: {int(second_age)}: {int(first_age) <= int(second_age)}")
+        if int(first_age) <= int(second_age):
+            #print("Yah")
+            print(first_age, second_age)
+
+#solve_reverse_eight()
+
+
+#def count_reverse_eight(first_age, second_age):
+    #count = 0
+    
+
+
+
+#def solve_reverse_age():
+    #pass
+    #for i in range(100):
+        #print(str(i).zfill(2))
+
+
+#solve_reverse_age()
 
