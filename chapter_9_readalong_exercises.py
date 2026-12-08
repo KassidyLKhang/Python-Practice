@@ -316,7 +316,7 @@ def solve_reverse_eight():
             #print("Yah")
             print(first_age, second_age)
 
-#solve_reverse_eight()
+solve_reverse_eight()
 
 
 #def count_reverse_eight(first_age, second_age):
