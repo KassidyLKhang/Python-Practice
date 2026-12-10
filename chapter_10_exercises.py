@@ -3,6 +3,7 @@ Chapter 10 exercises
 """
 
 import random
+import bisect
 
 """
 Exercise 1
@@ -151,4 +152,58 @@ def same_bday_estimate(num_people):
 
 """
 Exercise 9
+
+Append is quicker and plus is longer. Every time you add a new element using the plus method, the current words list needs to be called and assigned along with the new word. It gets worse as the list gets big. 
 """
+
+
+def words_list_append():
+    words_list = []
+
+    word_txt = open("words.txt")
+    for line in word_txt:
+        line = word_txt.readline()
+        word = "".join(line.split())
+
+        words_list.append(word)
+        #print(word)
+    
+    return words_list
+
+#print(words_list_append())
+#print(len(words_list_append()))
+
+
+def words_list_plus():
+    words_list = []
+
+    word_txt = open("words.txt")
+    for line in word_txt:
+        line = word_txt.readline()
+        word = "".join(line.split())
+
+        words_list = words_list + [word]
+        #print(word)
+    
+    return words_list
+
+#print(words_list_plus())
+#print(len(words_list_plus())
+
+
+"""
+Exercise 10
+"""
+
+def in_bisect(sorted_list, target):
+    if target == sorted_list[len(sorted_list)//2]:
+        return True
+    elif target > sorted_list[len(sorted_list)//2]:
+        pass
+    elif target < sorted_list[len(sorted_list)//2]:
+        pass
+
+
+bisect_test = [1,2,3,4]
+print(bisect.bisect_left(bisect_test, 2))
+print(bisect_test)
