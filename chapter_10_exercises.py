@@ -195,11 +195,11 @@ def words_list_plus():
 Exercise 10
 """
 
-def in_bisect(sorted_list, target):
-    if target == sorted_list[len(sorted_list)//2]:
+def in_bisect(sorted_list, target, index):
+    if target == sorted_list[index]:
         return True
     elif target > sorted_list[len(sorted_list)//2]:
-        pass
+        in_bisect(sorted_list, target, index//2)
     elif target < sorted_list[len(sorted_list)//2]:
         pass
 
@@ -207,3 +207,6 @@ def in_bisect(sorted_list, target):
 bisect_test = [1,2,3,4]
 print(bisect.bisect_left(bisect_test, 2))
 print(bisect_test)
+
+
+
